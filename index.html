@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211713">
+  <meta name="description" content="Kyastle — The Private Edition. A little world made special by its people.">
+  <title>KYASTLE — The Private Edition</title>
+  <style>
+    :root {
+      --ink: #211713;
+      --espresso: #30221c;
+      --copal: #49352a;
+      --brown: #735747;
+      --ivory: #f1eadf;
+      --paper: #e7ddcf;
+      --muted: #a99a8b;
+      --line: rgba(241,234,223,.18);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--ivory); color: var(--ink);
+      font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    .announcement {
+      padding: 9px 18px; text-align: center; background: var(--ink);
+      color: var(--muted); font-size: 9px; letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(33,23,19,.96);
+      color: var(--ivory); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      max-width: 1440px; margin: auto; padding: 17px 5vw;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { font: 27px var(--serif); letter-spacing: .17em; white-space: nowrap; }
+    .brand small { display: block; margin-top: 4px; font: 8px var(--sans); letter-spacing: .25em; color: var(--muted); }
+    .nav-links { display: flex; gap: clamp(15px, 3vw, 42px); align-items: center; }
+    .nav-links a, .menu-button {
+      color: var(--ivory); font-size: 9px; letter-spacing: .16em;
+      text-transform: uppercase; opacity: .82; transition: opacity .2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .menu-button { display: none; border: 0; background: none; cursor: pointer; }
+    .hero {
+      min-height: min(760px, 86vh); background:
+        linear-gradient(90deg, rgba(25,17,13,.91) 0%, rgba(25,17,13,.55) 48%, rgba(25,17,13,.08) 100%),
+        url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=85") center 38%/cover;
+      color: var(--ivory); display: flex; align-items: end;
+    }
+    .hero-inner { width: 100%; max-width: 1440px; margin: auto; padding: 100px 8vw 90px; }
+    .eyebrow { font-size: 9px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+    .hero h1 { max-width: 780px; margin: 22px 0; font: clamp(56px, 9vw, 126px)/.91 var(--serif); font-weight: 400; letter-spacing: -.055em; }
+    .hero h1 em { font-weight: 400; }
+    .hero-copy { max-width: 390px; color: #d0c2b3; font: 14px/1.8 var(--serif); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 15px 20px; border: 1px solid rgba(241,234,223,.6);
+      color: var(--ivory); background: transparent; text-transform: uppercase;
+      font-size: 9px; letter-spacing: .17em; cursor: pointer; transition: .25s;
+    }
+    .button:hover { background: var(--ivory); color: var(--ink); }
+    .button.dark { color: var(--ink); border-color: var(--ink); }
+    .button.dark:hover { background: var(--ink); color: var(--ivory); }
+    .section { padding: 105px 8vw; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 42px; }
+    .section-kicker { color: var(--brown); font-size: 9px; letter-spacing: .23em; text-transform: uppercase; }
+    h2 { margin: 12px 0 0; font: clamp(42px, 6vw, 76px)/.98 var(--serif); font-weight: 400; letter-spacing: -.045em; }
+    .intro-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 8vw; align-items: center; }
+    .intro-image { min-height: 510px; background: url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85") center/cover; }
+    .intro-text { max-width: 490px; }
+    .intro-text p { color: #68574b; font: 18px/1.85 var(--serif); }
+    .intro-text .small-note { margin-top: 30px; font: 9px/1.8 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--brown); }
+    .members-section { background: var(--paper); }
+    .directory-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .search {
+      width: min(270px, 100%); padding: 13px 14px; background: transparent;
+      border: 1px solid rgba(48,34,28,.35); outline: 0; color: var(--ink); font-size: 12px;
+    }
+    .search:focus { border-color: var(--ink); }
+    .filter {
+      padding: 13px 14px; border: 1px solid rgba(48,34,28,.35);
+      background: transparent; color: var(--ink); font-size: 10px;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .member-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 36px 20px; }
+    .member-card { cursor: pointer; min-width: 0; }
+    .member-photo { position: relative; overflow: hidden; background: #d1c4b5; aspect-ratio: 4/5; }
+    .member-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.72); transition: transform .7s, filter .4s; }
+    .member-card:hover img { transform: scale(1.045); filter: saturate(1); }
+    .member-number { position: absolute; top: 14px; left: 14px; color: white; font-size: 9px; letter-spacing: .14em; text-shadow: 0 1px 5px #333; }
+    .member-open { position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--ivory); color: var(--ink); font-size: 18px; cursor: pointer; }
+    .member-meta { display: flex; justify-content: space-between; align-items: start; gap: 10px; padding-top: 15px; }
+    .member-name { font: 22px var(--serif); }
+    .member-handle { margin-top: 5px; color: #806d5e; font-size: 10px; letter-spacing: .08em; }
+    .member-role { color: #806d5e; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; text-align: right; padding-top: 5px; }
+    .empty { grid-column: 1/-1; padding: 50px 0; color: #806d5e; font: 20px var(--serif); }
+    .manifesto { background: var(--espresso); color: var(--ivory); text-align: center; padding: 115px 8vw; }
+    .manifesto blockquote { max-width: 900px; margin: 25px auto; font: clamp(34px, 5.5vw, 68px)/1.15 var(--serif); }
+    .manifesto p { color: var(--muted); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; }
+    .gallery-grid { display: grid; grid-template-columns: 1.2fr .8fr 1fr; grid-auto-rows: 230px; gap: 12px; }
+    .gallery-item { position: relative; overflow: hidden; background: #d3c7b9; }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; filter: saturate(.7); }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-caption { position: absolute; left: 14px; bottom: 14px; color: white; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; text-shadow: 0 1px 8px #222; }
+    .archive { background: #ded2c4; }
+    .archive-list { border-top: 1px solid rgba(48,34,28,.25); }
+    .archive-row { display: grid; grid-template-columns: 100px 1fr auto; gap: 20px; align-items: center; padding: 25px 0; border-bottom: 1px solid rgba(48,34,28,.25); }
+    .archive-date { font-size: 10px; letter-spacing: .13em; color: #806d5e; }
+    .archive-title { font: clamp(21px, 3vw, 32px) var(--serif); }
+    .archive-type { font-size: 8px; letter-spacing: .16em; text-transform: uppercase; color: #806d5e; }
+    .contact { background: var(--ink); color: var(--ivory); display: flex; justify-content: space-between; gap: 35px; align-items: end; }
+    .contact h2 { max-width: 650px; }
+    .contact p { color: var(--muted); max-width: 360px; font: 15px/1.8 var(--serif); }
+    footer { background: var(--ink); color: var(--muted); border-top: 1px solid var(--line); padding: 22px 8vw; display: flex; justify-content: space-between; gap: 20px; font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 20px; background: rgba(16,11,9,.78); }
+    .modal-backdrop.open { display: grid; }
+    .profile-modal { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; width: min(760px, 100%); max-height: 90vh; overflow: auto; background: var(--ivory); }
+    .profile-modal img { width: 100%; height: 100%; min-height: 430px; object-fit: cover; background: #d1c4b5; }
+    .profile-info { padding: clamp(25px, 5vw, 55px); align-self: center; }
+    .profile-info h3 { margin: 14px 0 8px; font: clamp(30px, 5vw, 48px) var(--serif); font-weight: 400; }
+    .profile-info p { color: #766456; font: 15px/1.8 var(--serif); }
+    .profile-handle { color: var(--brown); font-size: 10px; letter-spacing: .12em; }
+    .close-modal { position: absolute; top: 12px; right: 12px; border: 0; background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; z-index: 2; }
+    @media (max-width: 760px) {
+      .nav { padding: 15px 6vw; }
+      .menu-button { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 22px 6vw; background: var(--ink); flex-direction: column; align-items: start; border-top: 1px solid var(--line); }
+      .nav-links.show { display: flex; }
+      .hero { min-height: 690px; background-position: 58% center; }
+      .hero-inner { padding: 80px 7vw 65px; }
+      .section { padding: 75px 7vw; }
+      .intro-grid { grid-template-columns: 1fr; gap: 30px; }
+      .intro-image { min-height: 380px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .member-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 13px; }
+      .member-name { font-size: 18px; }
+      .member-role { font-size: 7px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
+      .gallery-item:first-child { grid-row: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+      .archive-row { grid-template-columns: 65px 1fr; gap: 12px; }
+      .archive-type { grid-column: 2; }
+      .contact { flex-direction: column; align-items: start; }
+      .profile-modal { grid-template-columns: 1fr; max-height: 88vh; }
+      .profile-modal img { min-height: 280px; max-height: 38vh; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .member-grid { grid-template-columns: 1fr 1fr; }
+      .member-role { display: none; }
+      .gallery-grid { grid-auto-rows: 135px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">An independent little universe · Established with affection</div>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">KYASTLE.<small>THE PRIVATE EDITION</small></a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-label="Open navigation">MENU ☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">The House</a><a href="#people">Our People</a><a href="#gallery">Gallery</a><a href="#archive">Archive</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">A house of distinctive souls · 2026</div>
+        <h1>A little world.<br><em>Entirely our own.</em></h1>
+        <p class="hero-copy">A home shaped by its people, held together by little moments, and remembered through every chapter.</p>
+        <div class="hero-actions">
+          <a class="button" href="#people">Discover our people ↗</a>
+          <a class="button" href="#about">Explore the house</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="intro-grid">
+        <div class="intro-image" role="img" aria-label="Editorial fashion portrait"></div>
+        <div class="intro-text">
+          <div class="section-kicker">01 / The house</div>
+          <h2>More than a name. A place to belong.</h2>
+          <p>Kyastle is a little universe built by people who make it what it is. Every personality brings a different colour, every conversation leaves a trace, and every shared moment becomes part of our story.</p>
+          <p>Here, we celebrate the people behind the name — the ones who turn a space into a home.</p>
+          <div class="small-note">A private feeling, shared with the world.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section members-section" id="people">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / The people</div>
+          <h2>The Cast.</h2>
+        </div>
+        <div class="directory-tools">
+          <input class="search" id="memberSearch" type="search" placeholder="Search a name or username..." aria-label="Search members">
+          <select class="filter" id="roleFilter" aria-label="Filter by role">
+            <option value="all">All people</option>
+            <option value="Founder">Founders</option>
+            <option value="Administration">Administration</option>
+            <option value="Member">Members</option>
+          </select>
+        </div>
+      </div>
+      <div class="member-grid" id="memberGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="manifesto">
+      <p>A note from the house</p>
+      <blockquote>“The beauty of a home is never in its walls, but in the people who fill it.”</blockquote>
+      <p>Kyastle · The Private Edition</p>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 / Visual notes</div>
+          <h2>The Gallery.</h2>
+        </div>
+        <p class="intro-text" style="font:15px/1.7 var(--serif);max-width:300px;color:#766456">A collection of faces, fragments, and little scenes from our world.</p>
+      </div>
+      <div class="gallery-grid">
+        <a class="gallery-item" href="#archive"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=80" alt="Fashion editorial portrait"><span class="gallery-caption">The people</span></a>
+        <a class="gallery-item" href="#archive"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Fashion details"><span class="gallery-caption">Little details</span></a>
+        <a class="gallery-item" href="#archive"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Editorial style"><span class="gallery-caption">Our mood</span></a>
+        <a class="gallery-item" href="#archive"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=80" alt="Fashion wardrobe"><span class="gallery-caption">A visual diary</span></a>
+        <a class="gallery-item" href="#archive"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Portrait"><span class="gallery-caption">In good company</span></a>
+      </div>
+    </section>
+
+    <section class="section archive" id="archive">
+      <div class="section-head">
+        <div><div class="section-kicker">04 / Keepsakes</div><h2>The Archive.</h2></div>
+        <div class="section-kicker">Every chapter matters ↗</div>
+      </div>
+      <div class="archive-list">
+        <div class="archive-row"><span class="archive-date">2026</span><span class="archive-title">A New Chapter Begins</span><span class="archive-type">Debut / Opening</span></div>
+        <div class="archive-row"><span class="archive-date">2025</span><span class="archive-title">The Little Things We Keep</span><span class="archive-type">Memories</span></div>
+        <div class="archive-row"><span class="archive-date">2024</span><span class="archive-title">Where It All Started</span><span class="archive-type">Our beginnings</span></div>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <div><div class="section-kicker">A place in our story</div><h2>Every house has a heartbeat.</h2></div>
+      <div><p>Ours is made of the people who show up, stay kind, and make ordinary days worth keeping.</p><a class="button" href="#people">Meet the house ↗</a></div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 KYASTLE. The Private Edition.</span><span>Made of people & memories.</span></footer>
+
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <div class="profile-modal">
+      <button class="close-modal" id="closeModal" aria-label="Close profile">×</button>
+      <img id="profileImage" src="" alt="">
+      <div class="profile-info">
+        <div class="section-kicker" id="profileRole">Member</div>
+        <h3 id="profileName">Member name</h3>
+        <div class="profile-handle" id="profileHandle">@username</div>
+        <p id="profileBio"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // EDIT THIS DIRECTORY: 17 members supplied so far. Add member 18 when confirmed.
+    // Replace each sample image URL with the member's own portrait URL.
+    const members = [
+      {
+        name: 'Sachlea Dreïs',
+        username: '@kypaark',
+        role: 'Founder',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Gaianë Yua',
+        username: '@kyapjark',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Cloe Urelle',
+        username: '@sylvanaian',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Meloubie Lulaveschy',
+        username: '@parkjiowoo',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Kilau',
+        username: '@kyalark',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Cinta Merely',
+        username: '@kyapakrk',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Evening Shawren',
+        username: '@kyaparkrr',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Hatice Shambles',
+        username: '@mcebok',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Akilee Kendra',
+        username: '@jiwoopahrk',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1526510747491-58f928ec870f?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Khafee Cruz',
+        username: '@favozr',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Shaila Keikomori',
+        username: '@hkyapark',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'morgane rou',
+        username: '@andersontazlor',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Lotaya Madelien',
+        username: '@Iotaya',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Hayami aiyako',
+        username: '@liontixn',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Loureen',
+        username: '@clevser',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Emina jasmine',
+        username: '@uyapark',
+        role: 'Member',
+        image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      },
+      {
+        name: 'Miskah Gray',
+        username: '@yuphayu',
+        role: 'Administration',
+        image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85',
+        bio: "Add this member’s introduction here."
+      }
+    ];
+
+    const grid = document.getElementById("memberGrid");
+    const search = document.getElementById("memberSearch");
+    const roleFilter = document.getElementById("roleFilter");
+    const modal = document.getElementById("profileModal");
+
+    function renderMembers() {
+      const query = search.value.trim().toLowerCase();
+      const role = roleFilter.value;
+      const filtered = members.filter(member => {
+        const matchesText = `${member.name} ${member.username} ${member.role}`.toLowerCase().includes(query);
+        const matchesRole = role === "all" || member.role === role;
+        return matchesText && matchesRole;
+      });
+
+      grid.innerHTML = "";
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">No names found in this chapter.</div>';
+        return;
+      }
+
+      filtered.forEach((member, index) => {
+        const card = document.createElement("article");
+        card.className = "member-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Open profile for ${member.name}`);
+        card.innerHTML = `
+          <div class="member-photo">
+            <img src="${member.image}" alt="Portrait of ${member.name}" loading="lazy">
+            <span class="member-number">${String(index + 1).padStart(2, "0")} / KY</span>
+            <button class="member-open" aria-label="View ${member.name} profile">↗</button>
+          </div>
+          <div class="member-meta">
+            <div><div class="member-name">${member.name}</div><div class="member-handle">${member.username}</div></div>
+            <div class="member-role">${member.role}</div>
+          </div>`;
+        card.addEventListener("click", () => openProfile(member));
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openProfile(member);
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function openProfile(member) {
+      document.getElementById("profileImage").src = member.image;
+      document.getElementById("profileImage").alt = `Portrait of ${member.name}`;
+      document.getElementById("profileRole").textContent = member.role;
+      document.getElementById("profileName").textContent = member.name;
+      document.getElementById("profileHandle").textContent = member.username;
+      document.getElementById("profileBio").textContent = member.bio;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeModal").focus();
+    }
+
+    function closeProfile() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    search.addEventListener("input", renderMembers);
+    roleFilter.addEventListener("change", renderMembers);
+    document.getElementById("closeModal").addEventListener("click", closeProfile);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeProfile();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeProfile();
+    });
+
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("show");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    renderMembers();
+  </script>
+</body>
+</html>
